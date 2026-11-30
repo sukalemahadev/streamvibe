@@ -1,0 +1,323 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #141414;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 50px;
+  background-color: #111111;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.nav-links a:hover {
+  color: #e50914;
+}
+
+.nav-profile {
+  display: flex;
+  gap: 20px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 70px 50px;
+  background: linear-gradient(135deg, #141414, #292929);
+  min-height: 450px;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-label {
+  color: #e50914;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.hero-info {
+  color: #bbbbbb;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  color: #dddddd;
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 25px;
+}
+
+.watch-button {
+  background-color: #e50914;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.watch-button:hover {
+  background-color: #b20710;
+}
+
+.hero-video {
+  flex: 1;
+  max-width: 550px;
+}
+
+.hero-video video {
+  width: 100%;
+  border-radius: 10px;
+}
+.hero {
+  padding: 50px 40px;
+  min-height: 400px;
+  box-sizing: border-box;
+}
+
+.hero h1 {
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+/* Popular Shows Section */
+.shows-section {
+  padding: 40px 50px;
+  background-color: #141414;
+  color: white;
+}
+
+.shows-section h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+/* Shows Container */
+.shows-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+}
+
+/* Individual Show Card */
+.show-card {
+  min-width: 200px;
+  background-color: #222;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.show-card:hover {
+  transform: scale(1.05);
+}
+
+.show-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.show-info {
+  padding: 12px;
+}
+
+.show-info h3 {
+  font-size: 18px;
+  margin: 5px 0 10px;
+}
+
+.show-info p {
+  color: #bbb;
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+/* Hide horizontal scrollbar */
+.shows-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 35px 20px;
+    align-items: flex-start;
+
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-video {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .shows-section {
+    padding: 30px 20px;
+  }
+
+  .shows-container {
+    gap: 15px;
+  }
+
+  .show-card {
+    min-width: 160px;
+  }
+
+  .show-card img {
+    height: 230px;
+  }
+
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+  .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav-links {
+  display: none;
+}
+
+.nav-profile {
+  display: flex;
+  gap: 15px;
+}
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .show-card {
+    min-width: 140px;
+  }
+
+  .show-card img {
+    height: 200px;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.search-input {
+  padding: 10px 14px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background: #222;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  width: 180px;
+}
+
+.search-input:focus {
+  border-color: #e50914;
+}
+
+.search-input::placeholder {
+  color: #aaa;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.clear-search {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.search-input {
+  padding-right: 35px;
+}
+
+.save-button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background-color: #e50914;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.save-button:hover {
+  background-color: #b20710;
+}
