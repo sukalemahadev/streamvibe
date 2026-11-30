@@ -21,21 +21,32 @@ function ShowModal({
         </button>
 
         <img
-          src={show.poster}
-          alt={show.title}
+          src={
+            show.image?.original ||
+            show.image?.medium ||
+            "https://placehold.co/300x450?text=No+Image"
+          }
+          alt={show.name}
           className="details-poster"
         />
 
         <div className="details-content">
-          <h2>{show.title}</h2>
+          <h2>{show.name}</h2>
 
           <p>
-            {show.genre} | {show.year} | ⭐ {show.rating}/10
+            {show.genres?.join(", ") || "No genre available"}
           </p>
 
-          <p className="details-description">
-            {show.description || "No description available."}
+          <p>
+            ⭐ {show.rating?.average ?? "Not rated"}/10
           </p>
+
+          <div
+            className="details-description"
+            dangerouslySetInnerHTML={{
+              __html: show.summary || "No description available.",
+            }}
+          />
 
           <button
             className="save-button"

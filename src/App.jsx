@@ -1,150 +1,220 @@
-import MyWatchlist from "./components/MyWatchlist";
-import ShowModal from "./components/ShowModal";
-import GenreFilter from "./components/GenreFilter";
-import { useState } from "react";
-import shows from "./data/shows";
 
+import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
+import ShowPage from "./components/ShowPage";
+import MyWatchlist from "./components/MyWatchlist";
+import GenreFilter from "./components/GenreFilter";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ShowRow from "./components/ShowRow";
 
-import ShowDetails from "./components/ShowDetails";
-
 import "./App.css";
 
 function App() {
+  const [shows, setShows] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("All");
 
-  const [selectedShow, setSelectedShow] = useState(null);
+  const [searchResults, setSearchResults] = useState([]);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const [watchlist, setWatchlist] = useState(() => {
-  const storedWatchlist = localStorage.getItem("watchlist");
-  return storedWatchlist ? JSON.parse(storedWatchlist) : [];
-});
-
-  const [savedShows, setSavedShows] = useState(() => {
-    const storedShows = localStorage.getItem("savedShows");
-    return storedShows ? JSON.parse(storedShows) : [];
+    const storedWatchlist = localStorage.getItem("watchlist");
+    return storedWatchlist
+      ? JSON.parse(storedWatchlist)
+      : [];
   });
 
-  function toggleSave(show) {
-    setSavedShows((previousShows) => {
-      const alreadySaved = previousShows.some(
-        (item) => item.id === show.id
-      );
+  // Fetch all shows from TVMaze
+  useEffect(() => {
+    async function fetchShows() {
+      try {
+        setLoading(true);
+        setError("");
 
+        const response = await fetch(
+          "https://api.tvmaze.com/shows"
+        );
 
+        if (!response.ok) {
+          throw new Error("Failed to fetch shows");
+        }
 
+        const data = await response.json();
+        setShows(data);
+      } catch (err) {
+        setError("Unable to load shows. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    }
 
-      const newShows = alreadySaved
-        ? previousShows.filter((item) => item.id !== show.id)
-        : [...previousShows, show];
+    fetchShows();
+  }, []);
+
+  // Watchlist function
+  function toggleWatchlist(showId) {
+    setWatchlist((previousWatchlist) => {
+      const isAlreadyAdded =
+        previousWatchlist.includes(showId);
+
+      const updatedWatchlist = isAlreadyAdded
+        ? previousWatchlist.filter((id) => id !== showId)
+        : [...previousWatchlist, showId];
 
       localStorage.setItem(
-        "savedShows",
-        JSON.stringify(newShows)
+        "watchlist",
+        JSON.stringify(updatedWatchlist)
       );
 
-      return newShows;
+      return updatedWatchlist;
     });
   }
 
-function toggleWatchlist(showId) {
-  setWatchlist((previousWatchlist) => {
-    const isAlreadyAdded = previousWatchlist.includes(showId);
+  // Search TVMaze API
+  async function handleSearch(event) {
+    event.preventDefault();
 
-    const updatedWatchlist = isAlreadyAdded
-      ? previousWatchlist.filter((id) => id !== showId)
-      : [...previousWatchlist, showId];
+    if (!searchTerm.trim()) {
+      setSearchResults([]);
+      setHasSearched(false);
+      return;
+    }
 
-    localStorage.setItem(
-      "watchlist",
-      JSON.stringify(updatedWatchlist)
-    );
+    setHasSearched(true);
 
-    return updatedWatchlist;
-  });
-}
+    try {
+      const response = await fetch(
+        `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(searchTerm)}`
+      );
 
+      if (!response.ok) {
+        throw new Error("Search failed");
+      }
 
+      const data = await response.json();
+
+      const results = data.map((item) => item.show);
+
+      setSearchResults(results);
+    } catch (err) {
+      console.error("Search error:", err);
+      setSearchResults([]);
+    }
+  }
+
+  // Genre filtering
   const filteredShows = shows.filter((show) => {
-  const matchesSearch = show.title
-    .toLowerCase()
-    .includes(searchTerm.toLowerCase());
+    const matchesSearch = show.name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
 
-  const matchesGenre =
-    selectedGenre === "All" ||
-    show.genre.toLowerCase() === selectedGenre.toLowerCase();
+    const matchesGenre =
+      selectedGenre === "All" ||
+      show.genres?.some(
+        (genre) =>
+          genre.toLowerCase() ===
+          selectedGenre.toLowerCase()
+      );
 
-  return matchesSearch && matchesGenre;
-});
+    return matchesSearch && matchesGenre;
+  });
 
   const comedyShows = filteredShows.filter((show) =>
-    show.genre.toLowerCase().includes("comedy")
+    show.genres?.includes("Comedy")
   );
 
   const sciFiShows = filteredShows.filter((show) =>
-    show.genre.toLowerCase().includes("sci-fi")
+    show.genres?.includes("Science-Fiction")
   );
 
-  const isInWatchlist = selectedShow
-  ? watchlist.includes(selectedShow.id)
-  : false;
-
   return (
-    <div>
-      <Navbar
-  searchTerm={searchTerm}
-  setSearchTerm={setSearchTerm}
-  watchlistCount={watchlist.length}
-/>
+    <Routes>
+      <Route
+        path="/"
+        element={
+          loading ? (
+            <h2>Loading shows...</h2>
+          ) : error ? (
+            <h2>{error}</h2>
+          ) : (
+            <div>
+              <Navbar
+                searchTerm={searchTerm}
+                setSearchTerm={setSearchTerm}
+                watchlistCount={watchlist.length}
+                handleSearch={handleSearch}
+              />
 
-      <Hero />
-      <GenreFilter
-       selectedGenre={selectedGenre}
-       setSelectedGenre={setSelectedGenre}
-       />
-       <MyWatchlist
-        shows={shows}
-        watchlist={watchlist}
-        toggleWatchlist={toggleWatchlist}
-        onSelect={setSelectedShow}
+              <Hero />
+
+              <GenreFilter
+                selectedGenre={selectedGenre}
+                setSelectedGenre={setSelectedGenre}
+              />
+
+              {hasSearched && (
+                <>
+                  {searchResults.length > 0 ? (
+                    <ShowRow
+                      title="Search Results"
+                      shows={searchResults}
+                      watchlist={watchlist}
+                      toggleWatchlist={toggleWatchlist}
+                    />
+                  ) : (
+                    <h2>
+                      No shows found. Try another search.
+                    </h2>
+                  )}
+                </>
+              )}
+
+              <MyWatchlist
+                shows={shows}
+                watchlist={watchlist}
+                toggleWatchlist={toggleWatchlist}
+              />
+
+              <ShowRow
+                title="Trending Now"
+                shows={filteredShows}
+                watchlist={watchlist}
+                toggleWatchlist={toggleWatchlist}
+              />
+
+              <ShowRow
+                title="Comedy"
+                shows={comedyShows}
+                watchlist={watchlist}
+                toggleWatchlist={toggleWatchlist}
+              />
+
+              <ShowRow
+                title="Sci-Fi"
+                shows={sciFiShows}
+                watchlist={watchlist}
+                toggleWatchlist={toggleWatchlist}
+              />
+            </div>
+          )
+        }
       />
 
-      <ShowRow
-        title="Trending Now"
-        shows={filteredShows}
-        watchlist={watchlist}
-        toggleWatchlist={toggleWatchlist}
-        onSelect={setSelectedShow}
+      <Route
+        path="/show/:id"
+        element={
+          <ShowPage
+            watchlist={watchlist}
+            toggleWatchlist={toggleWatchlist}
+          />
+        }
       />
-
-      <ShowRow
-        title="Comedy"
-        shows={comedyShows}
-        watchlist={watchlist}
-        toggleWatchlist={toggleWatchlist}
-        onSelect={setSelectedShow}
-      />
-
-      <ShowRow
-        title="Sci-Fi"
-        shows={sciFiShows}
-        watchlist={watchlist}
-        toggleWatchlist={toggleWatchlist}
-        onSelect={setSelectedShow}
-      />
-
-      
-
-      <ShowModal
-       show={selectedShow}
-       onClose={() => setSelectedShow(null)}
-       isInWatchlist={isInWatchlist}
-       toggleWatchlist={toggleWatchlist}
-       />
-    </div>
+    </Routes>
   );
 }
 

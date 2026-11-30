@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 function ShowCard({
   show,
   isInWatchlist,
@@ -7,31 +7,42 @@ function ShowCard({
 }) {
   return (
     <div className="show-card">
-      <img
-        src={show.poster}
-        alt={show.title}
-        onClick={() => onSelect(show)}
-      />
+      <Link to={`/show/${show.id}`}>
+  <img
+    src={
+      show.image?.medium ||
+      "https://placehold.co/300x450?text=No+Image"
+    }
+    alt={show.name}
+  />
+</Link>
 
-      <div className="show-info">
-        <h3>{show.title}</h3>
-        <p>{show.genre} | {show.year}</p>
-        <p>⭐ {show.rating}/10</p>
+      <h3>{show.name}</h3>
 
-        <button
-          className="details-button"
-          onClick={() => onSelect(show)}
-        >
-          View Details
-        </button>
+      <p>
+        {show.genres?.join(", ") || "No genre"}
+      </p>
 
-        <button
-          className="save-button"
-          onClick={() => toggleWatchlist(show.id)}
-        >
-          {isInWatchlist ? "Remove" : "+ Add to Watchlist"}
-        </button>
-      </div>
+      <p>
+        Year: {show.premiered?.slice(0, 4) || "N/A"}
+      </p>
+
+      <p>
+        ⭐ {show.rating?.average ?? "Not rated"}
+      </p>
+
+      <Link
+  to={`/show/${show.id}`}
+  className="details-link"
+>
+  View Details
+</Link>
+
+      <button onClick={() => toggleWatchlist(show.id)}>
+        {isInWatchlist
+          ? "Remove from Watchlist"
+          : "+ Add to Watchlist"}
+      </button>
     </div>
   );
 }

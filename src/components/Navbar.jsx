@@ -1,5 +1,10 @@
 
-function Navbar({ searchTerm, setSearchTerm, watchlistCount }) {
+function Navbar({
+  searchTerm,
+  setSearchTerm,
+  watchlistCount,
+  handleSearch,
+}) {
   return (
     <nav className="navbar">
       <h2 className="logo">StreamVibe</h2>
@@ -9,31 +14,35 @@ function Navbar({ searchTerm, setSearchTerm, watchlistCount }) {
         <a href="#">TV Shows</a>
         <a href="#">Movies</a>
         <a href="#my-list">
-         My Watchlist ({watchlistCount})
+          My Watchlist ({watchlistCount})
         </a>
       </div>
 
-      <div className="search-box">
-  <input
-    type="text"
-    placeholder="Search shows..."
-    value={searchTerm}
-    onChange={(e) => setSearchTerm(e.target.value)}
-    className="search-input"
-  />
+      <form className="search-box" onSubmit={handleSearch}>
+        <input
+          type="text"
+          placeholder="Search shows..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="search-input"
+        />
 
-  {searchTerm && (
-    <button
-      className="clear-search"
-      onClick={() => setSearchTerm("")}
-    >
-      ✕
-    </button>
-  )}
-</div>
+        {searchTerm && (
+          <button
+            type="button"
+            className="clear-search"
+            onClick={() => setSearchTerm("")}
+          >
+            ✕
+          </button>
+        )}
 
-        <span>👤</span>
-      
+        <button type="submit" className="search-button">
+          Search
+        </button>
+      </form>
+
+      <span>👤</span>
     </nav>
   );
 }

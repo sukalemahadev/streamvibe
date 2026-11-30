@@ -4,9 +4,15 @@ function GenreFilter({ selectedGenre, setSelectedGenre }) {
     "All",
     "Drama",
     "Comedy",
-    "Sci-Fi",
+    "Science-Fiction",
     "Action",
     "Thriller",
+    "Romance",
+    "Crime",
+    "Mystery",
+    "Adventure",
+    "Fantasy",
+    "Horror",
   ];
 
   return (
