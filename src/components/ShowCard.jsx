@@ -1,8 +1,17 @@
 
-function ShowCard({ show, isSaved, toggleSave }) {
+function ShowCard({
+  show,
+  isInWatchlist,
+  toggleWatchlist,
+  onSelect,
+}) {
   return (
     <div className="show-card">
-      <img src={show.poster} alt={show.title} />
+      <img
+        src={show.poster}
+        alt={show.title}
+        onClick={() => onSelect(show)}
+      />
 
       <div className="show-info">
         <h3>{show.title}</h3>
@@ -10,10 +19,17 @@ function ShowCard({ show, isSaved, toggleSave }) {
         <p>⭐ {show.rating}/10</p>
 
         <button
-          className="save-button"
-          onClick={() => toggleSave(show)}
+          className="details-button"
+          onClick={() => onSelect(show)}
         >
-          {isSaved ? "♥ Added to My List" : "+ My List"}
+          View Details
+        </button>
+
+        <button
+          className="save-button"
+          onClick={() => toggleWatchlist(show.id)}
+        >
+          {isInWatchlist ? "Remove" : "+ Add to Watchlist"}
         </button>
       </div>
     </div>

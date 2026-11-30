@@ -1,12 +1,17 @@
 
 const shows = [
   {
-    id: 1,
-    title: "Stranger Things",
-    genre: "Sci-Fi",
-    year: 2016,
-    rating: 8.7,
-    poster: "/posters/stranger-things.jpg"
+    
+
+  id: 1,
+  title: "Stranger Things",
+  genre: "Sci-Fi",
+  year: 2016,
+  rating: 8.7,
+  description: "A young boy disappears, and his friends discover mysterious supernatural events in their town.",
+  poster: "/posters/stranger-things.jpg"
+
+
   },
   {
     id: 2,

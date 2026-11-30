@@ -1,7 +1,13 @@
 
 import ShowCard from "./ShowCard";
 
-function ShowRow({ title, shows, savedShows = [], toggleSave }) {
+function ShowRow({
+  title,
+  shows,
+  watchlist,
+  toggleWatchlist,
+  onSelect,
+}) {
   return (
     <section className="shows-section">
       <h2>{title}</h2>
@@ -12,10 +18,9 @@ function ShowRow({ title, shows, savedShows = [], toggleSave }) {
             <ShowCard
               key={show.id}
               show={show}
-              isSaved={savedShows.some(
-                (item) => item.id === show.id
-              )}
-              toggleSave={toggleSave}
+              isInWatchlist={watchlist.includes(show.id)}
+              toggleWatchlist={toggleWatchlist}
+              onSelect={onSelect}
             />
           ))
         ) : (

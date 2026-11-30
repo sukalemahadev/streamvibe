@@ -1,5 +1,5 @@
 
-function Navbar({ searchTerm, setSearchTerm }) {
+function Navbar({ searchTerm, setSearchTerm, watchlistCount }) {
   return (
     <nav className="navbar">
       <h2 className="logo">StreamVibe</h2>
@@ -8,7 +8,9 @@ function Navbar({ searchTerm, setSearchTerm }) {
         <a href="#">Home</a>
         <a href="#">TV Shows</a>
         <a href="#">Movies</a>
-        <a href="#my-list">My List</a>
+        <a href="#my-list">
+         My Watchlist ({watchlistCount})
+        </a>
       </div>
 
       <div className="search-box">
