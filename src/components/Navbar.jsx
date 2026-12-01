@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 function Navbar({
   searchTerm,
   setSearchTerm,
@@ -13,9 +13,10 @@ function Navbar({
         <a href="#">Home</a>
         <a href="#">TV Shows</a>
         <a href="#">Movies</a>
-        <a href="#my-list">
-          My Watchlist ({watchlistCount})
-        </a>
+        <Link to="/watchlist">
+             My Watchlist ({watchlistCount}) ❤️
+            </Link>
+        
       </div>
 
       <form className="search-box" onSubmit={handleSearch}>

@@ -1,16 +1,82 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# 🎬 StreamVibe
 
-Currently, two official plugins are available:
+A modern TV show discovery and watchlist application built with React and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🌟 Features
 
-## React Compiler
+- Browse TV shows using the TVMaze API
+- Search for your favourite shows
+- Filter shows by genre
+- View individual show details
+- Add and remove shows from your watchlist
+- Save watchlist data using localStorage
+- Rate shows using an interactive 1–5 star rating system
+- Manage shared state using React Context API
+- Responsive layout for mobile and desktop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technologies Used
 
-## Expanding the Oxlint configuration
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+- React Router DOM
+- Context API
+- TVMaze API
+- localStorage
+- Git and GitHub
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 📸 Screenshots
+
+### Homepage
+![StreamVibe Homepage](public/screenshots/homepage.png)
+
+### Show Details
+![Show Details](public/screenshots/show-details.png)
+
+### My Watchlist
+![My Watchlist](public/screenshots/watchlist.png)
+
+## 🚀 Installation and Setup
+
+1. Clone the repository:
+
+   git clone https://github.com/sukalemahadev/streamvibe.git
+
+2. Open the project:
+
+   cd streamvibe
+
+3. Install dependencies:
+
+   npm install
+
+4. Start the development server:
+
+   npm run dev
+
+5. Open the local URL shown in your terminal.
+
+## 🏗️ Production Build
+
+Run:
+
+npm run build
+
+## 🌐 API
+
+This project uses the free TVMaze API:
+
+https://api.tvmaze.com/shows
+
+## 👨‍💻 Developer
+
+Mahadev Sukale
+
+GitHub: https://github.com/sukalemahadev
+
+## 📄 License
+
+This project is created for educational and internship purposes.

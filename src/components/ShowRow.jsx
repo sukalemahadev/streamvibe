@@ -1,13 +1,7 @@
 
 import ShowCard from "./ShowCard";
 
-function ShowRow({
-  title,
-  shows,
-  watchlist,
-  toggleWatchlist,
-  onSelect,
-}) {
+function ShowRow({ title, shows }) {
   return (
     <section className="shows-section">
       <h2>{title}</h2>
@@ -18,13 +12,10 @@ function ShowRow({
             <ShowCard
               key={show.id}
               show={show}
-              isInWatchlist={watchlist.includes(show.id)}
-              toggleWatchlist={toggleWatchlist}
-              onSelect={onSelect}
             />
           ))
         ) : (
-          <p>No shows found!</p>
+          <p>No shows available.</p>
         )}
       </div>
     </section>

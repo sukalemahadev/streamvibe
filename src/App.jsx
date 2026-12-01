@@ -1,9 +1,9 @@
-
+import WatchlistPage from "./components/WatchlistPage";
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
+import { useWatchlist } from "./context/WatchlistContext";
 
 import ShowPage from "./components/ShowPage";
-import MyWatchlist from "./components/MyWatchlist";
 import GenreFilter from "./components/GenreFilter";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -15,19 +15,13 @@ function App() {
   const [shows, setShows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const { watchlist, toggleWatchlist } = useWatchlist();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("All");
 
   const [searchResults, setSearchResults] = useState([]);
   const [hasSearched, setHasSearched] = useState(false);
-
-  const [watchlist, setWatchlist] = useState(() => {
-    const storedWatchlist = localStorage.getItem("watchlist");
-    return storedWatchlist
-      ? JSON.parse(storedWatchlist)
-      : [];
-  });
 
   // Fetch all shows from TVMaze
   useEffect(() => {
@@ -36,9 +30,7 @@ function App() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          "https://api.tvmaze.com/shows"
-        );
+        const response = await fetch("https://api.tvmaze.com/shows");
 
         if (!response.ok) {
           throw new Error("Failed to fetch shows");
@@ -56,28 +48,9 @@ function App() {
     fetchShows();
   }, []);
 
-  // Watchlist function
-  function toggleWatchlist(showId) {
-    setWatchlist((previousWatchlist) => {
-      const isAlreadyAdded =
-        previousWatchlist.includes(showId);
-
-      const updatedWatchlist = isAlreadyAdded
-        ? previousWatchlist.filter((id) => id !== showId)
-        : [...previousWatchlist, showId];
-
-      localStorage.setItem(
-        "watchlist",
-        JSON.stringify(updatedWatchlist)
-      );
-
-      return updatedWatchlist;
-    });
-  }
-
   // Search TVMaze API
   async function handleSearch(event) {
-    event.preventDefault();
+    event.preventEvent?.();
 
     if (!searchTerm.trim()) {
       setSearchResults([]);
@@ -97,10 +70,7 @@ function App() {
       }
 
       const data = await response.json();
-
-      const results = data.map((item) => item.show);
-
-      setSearchResults(results);
+      setSearchResults(data.map((item) => item.show));
     } catch (err) {
       console.error("Search error:", err);
       setSearchResults([]);
@@ -117,8 +87,7 @@ function App() {
       selectedGenre === "All" ||
       show.genres?.some(
         (genre) =>
-          genre.toLowerCase() ===
-          selectedGenre.toLowerCase()
+          genre.toLowerCase() === selectedGenre.toLowerCase()
       );
 
     return matchesSearch && matchesGenre;
@@ -158,27 +127,17 @@ function App() {
               />
 
               {hasSearched && (
-                <>
-                  {searchResults.length > 0 ? (
-                    <ShowRow
-                      title="Search Results"
-                      shows={searchResults}
-                      watchlist={watchlist}
-                      toggleWatchlist={toggleWatchlist}
-                    />
-                  ) : (
-                    <h2>
-                      No shows found. Try another search.
-                    </h2>
-                  )}
-                </>
+                searchResults.length > 0 ? (
+                  <ShowRow
+                    title="Search Results"
+                    shows={searchResults}
+                    watchlist={watchlist}
+                    toggleWatchlist={toggleWatchlist}
+                  />
+                ) : (
+                  <h2>No shows found. Try another search.</h2>
+                )
               )}
-
-              <MyWatchlist
-                shows={shows}
-                watchlist={watchlist}
-                toggleWatchlist={toggleWatchlist}
-              />
 
               <ShowRow
                 title="Trending Now"
@@ -204,16 +163,11 @@ function App() {
           )
         }
       />
-
+      <Route path="/show/:id" element={<ShowPage />} />
       <Route
-        path="/show/:id"
-        element={
-          <ShowPage
-            watchlist={watchlist}
-            toggleWatchlist={toggleWatchlist}
-          />
-        }
-      />
+       path="/watchlist"
+       element={<WatchlistPage />}
+       />
     </Routes>
   );
 }

@@ -1,9 +1,16 @@
-
+import StarRating from "./StarRating";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useWatchlist } from "../context/WatchlistContext";
 
-function ShowPage({ watchlist, toggleWatchlist }) {
+function ShowPage() {
   const { id } = useParams();
+
+  const {
+    addToWatchlist,
+    removeFromWatchlist,
+    isInWatchlist,
+  } = useWatchlist();
 
   const [show, setShow] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -35,15 +42,19 @@ function ShowPage({ watchlist, toggleWatchlist }) {
     fetchShow();
   }, [id]);
 
-  if (loading) {
-    return <h2>Loading show details...</h2>;
-  }
+  if (loading) return <h2>Loading show details...</h2>;
 
-  if (error) {
-    return <h2>{error}</h2>;
-  }
+  if (error) return <h2>{error}</h2>;
 
-  const isInWatchlist = watchlist.includes(show.id);
+  const saved = isInWatchlist(show.id);
+
+  function handleWatchlist() {
+    if (saved) {
+      removeFromWatchlist(show.id);
+    } else {
+      addToWatchlist(show);
+    }
+  }
 
   return (
     <div className="show-page">
@@ -71,6 +82,7 @@ function ShowPage({ watchlist, toggleWatchlist }) {
           <p>
             ⭐ Rating: {show.rating?.average ?? "Not rated"}/10
           </p>
+          <StarRating showId={show.id} />
 
           <div
             dangerouslySetInnerHTML={{
@@ -78,10 +90,8 @@ function ShowPage({ watchlist, toggleWatchlist }) {
             }}
           />
 
-          <button onClick={() => toggleWatchlist(show.id)}>
-            {isInWatchlist
-              ? "Remove from Watchlist"
-              : "+ Add to Watchlist"}
+          <button onClick={handleWatchlist}>
+            {saved ? "Remove from Watchlist" : "+ Add to Watchlist"}
           </button>
         </div>
       </div>
